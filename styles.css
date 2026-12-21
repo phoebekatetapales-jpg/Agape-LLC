@@ -813,6 +813,31 @@ footer {
   color: var(--seafoam-300);
 }
 
+/* Social media icons */
+.foot ul.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.foot .social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--paper-0);
+  border: 1px solid rgba(255, 255, 255, .28);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.foot .social a:hover,
+.foot .social a:focus-visible {
+  background: var(--paper-0);
+  color: var(--forest-900);
+  border-color: var(--paper-0);
+  text-decoration: none;
+}
+.foot .social svg { width: 20px; height: 20px; }
+
 /* Legal bar */
 .legal {
   display: flex;
