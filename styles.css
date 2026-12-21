@@ -16,8 +16,9 @@
    11. Steps (How It Works)
    12. Contact (form + details card)
    13. Footer
-   14. Scroll animations
-   15. Utilities
+   14. Legal pages (Privacy Policy, Terms of Service)
+   15. Scroll animations
+   16. Utilities
    ========================================================================== */
 
 
@@ -822,7 +823,85 @@ footer {
 
 
 /* ==========================================================================
-   14. Scroll animations
+   14. Legal pages (Privacy Policy, Terms of Service)
+   ========================================================================== */
+
+/* Shorter hero for inner pages */
+.hero--page .hero-frame {
+  min-height: auto;
+  padding: 180px 0 72px;
+}
+
+.page-date {
+  margin: 0;
+  font-size: 14px;
+  color: var(--seafoam-300);
+}
+
+.legal-sheet { margin-top: 12px; }
+
+/* Long-form text */
+.prose {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--moss-800);
+}
+.prose > :first-child { margin-top: 0; }
+
+.prose h2 {
+  margin: 48px 0 12px;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--forest-900);
+}
+.prose p { margin: 0 0 16px; }
+.prose ul { margin: 0 0 16px; padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose li::marker { color: var(--jade-600); }
+.prose strong { font-weight: 600; color: var(--forest-900); }
+.prose a { color: var(--teal-700); font-weight: 600; }
+
+.prose ul.plain { list-style: none; padding-left: 0; }
+
+/* Highlighted note box */
+.callout {
+  margin: 32px 0;
+  padding: 24px 28px;
+  background: var(--mist-50);
+  border-left: 3px solid var(--jade-600);
+  border-radius: var(--r-sm);
+}
+.callout h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--forest-900);
+}
+.callout p { margin: 0; }
+
+/* Footer on inner pages sits on the dark background */
+.foot-band--dark {
+  margin-top: 96px;
+  background: var(--forest-900);
+}
+.foot-band--dark footer { border-top: 1px solid var(--hairline-mint); }
+
+.foot a[aria-current] { text-decoration: underline; }
+
+/* Small print under the contact form */
+.form-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gray-600);
+}
+.form-note a { color: var(--teal-700); }
+
+
+/* ==========================================================================
+   15. Scroll animations
    script.js adds .reveal to elements and .is-visible when they scroll into
    view. Content only starts hidden once JS has run (html.js-reveal), so the
    page still shows everything if JS fails or motion is reduced.
@@ -854,6 +933,6 @@ footer {
 
 
 /* ==========================================================================
-   15. Utilities
+   16. Utilities
    ========================================================================== */
 .mt-48 { margin-top: 48px; }

@@ -54,7 +54,8 @@ window.addEventListener('scroll', () => {
    ========================================================================== */
 
 function setupActiveLinks() {
-  const links = [...nav.querySelectorAll('a.link')];
+  // Only in-page links (#section); links to other pages are skipped
+  const links = [...nav.querySelectorAll('a.link[href^="#"]')];
   const sections = links
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
