@@ -308,11 +308,12 @@ section { padding: 96px 0; }
   white-space: nowrap;
 }
 
-/* Logo emblem (cross, leaf and hands) */
+/* Logo emblem on its original yellow background */
 .brand-mark {
   display: block;
-  width: auto;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
 }
 
 .nav a.link {
@@ -804,16 +805,7 @@ footer {
   font-size: 22px;
   color: var(--paper-0);
 }
-
-/* Light badge so the navy/green emblem stands out on dark green */
-.brand-badge {
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  background: var(--linen-100);
-  border-radius: var(--r-md);
-}
-.brand-badge .brand-mark { height: 44px; }
+.foot .brand-mark { width: 56px; height: 56px; }
 .foot-tagline {
   max-width: 32ch;
   margin: 12px 0 0;
