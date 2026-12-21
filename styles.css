@@ -296,6 +296,9 @@ section { padding: 96px 0; }
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
   font-weight: 600;
   font-size: 20px;
@@ -303,6 +306,13 @@ section { padding: 96px 0; }
   color: var(--teal-700);
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* Logo emblem (cross, leaf and hands) */
+.brand-mark {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 
 .nav a.link {
@@ -790,9 +800,20 @@ footer {
 
 /* Footer brand + tagline */
 .foot .brand--footer {
+  gap: 14px;
   font-size: 22px;
   color: var(--paper-0);
 }
+
+/* Light badge so the navy/green emblem stands out on dark green */
+.brand-badge {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: var(--linen-100);
+  border-radius: var(--r-md);
+}
+.brand-badge .brand-mark { height: 44px; }
 .foot-tagline {
   max-width: 32ch;
   margin: 12px 0 0;
