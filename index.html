@@ -3,29 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freedom Health Ventures</title>
+<title>Agape LLC · Wound Care Supplies for Clinics and Care Communities</title>
+<meta name="description" content="Clinical-grade wound care supplies, recurring orders and dedicated account support for clinics, skilled nursing, assisted living and home health teams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="announce" id="announce">Now booking intro calls for wound care supply and AI front-desk agents.&nbsp;<a href="#wound-care" data-go="book">Book a time</a><button aria-label="Dismiss announcement" data-dismiss>×</button></div>
-
+<!-- ================= 1. NAVIGATION ================= -->
 <div class="nav-shell" id="navShell">
   <nav class="nav" id="nav" aria-label="Main">
-    <a class="brand" href="#home">Freedom Health Ventures</a>
-    <a class="link" href="#wound-care">Wound Care</a>
-    <a class="link" href="#ai-agents">AI Agents</a>
-    <a class="link" href="#lifewave">LifeWave</a>
-    <a class="btn" href="#home" data-go="book">Book a call</a>
+    <a class="brand" href="#home">Agape LLC</a>
+    <a class="link" href="#home">Home</a>
+    <a class="link" href="#solutions">Solutions</a>
+    <a class="link" href="#products">Products</a>
+    <a class="link" href="#who-we-serve">Who We Serve</a>
+    <a class="link" href="#why-agape">Why Agape</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="btn" href="#contact">Request a Quote</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   </nav>
 </div>
 
-<!-- ================= HOME ================= -->
-<main class="view" id="view-home" data-title="Freedom Health Ventures">
-  <div class="hero hero--home">
+<main>
+
+  <!-- ================= 2. HERO ================= -->
+  <div class="hero hero--home" id="home">
     <div class="hero-frame">
       <svg class="art" viewBox="0 0 1400 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
         <path d="M640 860 C 820 760, 900 520, 1120 420" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".7"/>
@@ -37,341 +41,250 @@
       </svg>
       <div class="wrap">
         <div class="hero-copy">
-          <span class="eyebrow"><i class="dot"></i>Health supply &amp; practice growth</span>
-          <h1 class="display">Better care starts with the right <span class="accent">connection</span></h1>
-          <p class="subtitle">Wound care supplies for clinics and care communities, AI front-desk agents for medical offices, and LifeWave products, all from one team.</p>
-          <div class="btn-row"><a class="btn" href="#wound-care">Explore wound care</a><a class="btn btn--outline" href="#ai-agents">See AI agents</a></div>
+          <span class="eyebrow"><i class="dot"></i>Wound care supplies for clinics and care communities</span>
+          <h1 class="display">Reliable wound care supplies for clinics and <span class="accent">care communities</span></h1>
+          <p class="subtitle">Streamline your clinical inventory with high-grade dressings, infection control products, and dedicated supply chain support—delivered on time so your team can focus on patient healing.</p>
+          <div class="btn-row">
+            <a class="btn" href="#contact">Request a Custom Quote</a>
+            <a class="btn btn--outline" href="#products">Browse Product Catalog</a>
+          </div>
+          <ul class="trust" aria-label="Why facilities choose Agape">
+            <li><i class="dot"></i>Consistent Stock Availability</li>
+            <li><i class="dot"></i>Bulk &amp; Recurring Orders</li>
+            <li><i class="dot"></i>Dedicated Account Support</li>
+            <li><i class="dot"></i>Fast Facility Delivery</li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <section>
+  <!-- ================= 3. ABOUT / MISSION ================= -->
+  <section id="solutions">
     <div class="wrap">
-      <div class="center">
-        <h2 class="heading">Three ways we help, <span class="accent">in one place</span></h2>
-        <p class="lead text-muted">Choose the path that fits you. Each one has its own team calendar, so you're talking to the right person from the first call.</p>
-      </div>
-      <div class="cards">
-        <a class="program pg-wound" href="#wound-care">
-          <span class="badge"><i class="dot"></i>PRIORITY</span>
-          <div><h3>Wound care &amp; medical equipment</h3><p>Dressings and durable medical equipment for clinics, podiatry, hospitals and senior living.</p><span class="more">Explore wound care →</span></div>
-        </a>
-        <a class="program pg-ai" href="#ai-agents">
-          <span class="ring ring--forest"><i></i></span>
-          <div><h3>AI agents for medical offices</h3><p>A text-based assistant that answers patients and books appointments around the clock.</p><span class="more">See how it works →</span></div>
-        </a>
-        <a class="program pg-life" href="#lifewave">
-          <span class="ring ring--mint"><i></i></span>
-          <div><h3>LifeWave products &amp; partners</h3><p>Shop products as a customer, or learn about becoming an independent distributor.</p><span class="more">Learn about LifeWave →</span></div>
-        </a>
+      <div class="split split--top">
+        <div class="stack">
+          <span class="eyebrow"><i class="dot"></i>Our mission</span>
+          <h2 class="section-heading">Built around care that <span class="accent">never waits</span></h2>
+        </div>
+        <div class="stack">
+          <p class="lead">At Agape LLC, we understand that effective wound management depends on having the right supplies in the right hands at the right time. Delays, backorders, and inconsistent product quality put unnecessary pressure on nursing teams and slow patient recovery.</p>
+          <p class="lead text-muted">We partner directly with outpatient clinics, skilled nursing facilities, assisted living communities, and home health agencies to provide dependable, clinical-grade wound care supplies tailored to your facility's exact protocols and budget.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="sheet on-light">
+  <!-- ================= 4. PRODUCT CATEGORIES ================= -->
+  <div class="sheet on-light" id="products">
     <section>
       <div class="wrap">
         <div class="split">
-          <h2 class="section-heading">Fast answers, <span class="accent">real people</span> behind them</h2>
-          <p class="lead">Every inquiry gets a text reply within about a minute, day or night. From there you can ask questions, get product details and book a call with our team at a time that suits you.</p>
+          <h2 class="section-heading">Complete wound care <span class="accent">supply solutions</span></h2>
+          <p class="lead">From routine dressing changes to complex chronic wound protocols, we supply the essentials your clinical team relies on every day.</p>
         </div>
-        <div class="bento">
-          <div class="tile tile--forest"><svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="#5ee8a8" stroke-width="1.5"/><path d="M28 14v14l9 6" fill="none" stroke="#5ee8a8" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>Replies in about 60 seconds</h3><p>Opt in and you'll get a text right away, not a voicemail days later.</p></div></div>
-          <div class="tile tile--stories"><svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="38" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M6 20h44M18 6v8M38 6v8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="28" cy="34" r="4" fill="#5ee8a8"/></svg><div><h3>Book on your schedule</h3><p>Pick a time straight from our calendar. Reminders arrive by text.</p></div></div>
-          <div class="tile tile--lagoon"><svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 40 C 18 20, 30 44, 48 14" fill="none" stroke="#0b3a2e" stroke-width="1.5"/><circle cx="48" cy="14" r="4" fill="#0b3a2e"/></svg><div><h3>Nationwide reach</h3><p>We work with practices and facilities across the US, with a focus on New Mexico, Texas and California.</p></div></div>
-        </div>
-      </div>
-    </section>
-  </div>
 
-  <section>
-    <div class="wrap audience">
-      <div class="stack">
-        <span class="eyebrow"><i class="dot"></i>Who we work with</span>
-        <h2 class="section-heading">Built for the people who <span class="accent">deliver care</span></h2>
-        <p class="lead text-muted">Tell us who you are and we'll point you to the right team.</p>
-      </div>
-      <ul class="rows" aria-label="Audiences">
-        <li class="active" data-href="wound-care">Wound care clinics <small>Wound Care →</small></li>
-        <li data-href="wound-care">Podiatry practices <small>Wound Care →</small></li>
-        <li data-href="wound-care">Hospitals, senior living &amp; home health <small>Medical equipment →</small></li>
-        <li data-href="ai-agents">OB/GYN, med spas, pain &amp; wellness <small>AI Agents →</small></li>
-        <li data-href="lifewave">Customers &amp; future distributors <small>LifeWave →</small></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="book on-light" id="home-book">
-    <div class="aurora"></div>
-    <section>
-      <div class="wrap">
-        <div class="center">
-          <h2 class="section-heading">Let's find the right <span class="accent">fit</span></h2>
-          <p class="lead">Tell us a little about you and we'll text you within about a minute to set up a call.</p>
-        </div>
-        <div class="book-grid">
-          <form class="form" data-form>
-            <label>I'm interested in
-              <select name="interest" required>
-                <option value="">Choose one</option>
-                <option>Wound care supplies</option><option>Durable medical equipment</option><option>AI agent for my office</option><option>LifeWave products</option><option>Becoming a LifeWave distributor</option>
-              </select>
-            </label>
-            <div class="row2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
-            <div class="row2"><label>Mobile phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-            <label>Organization (optional)<input name="org" autocomplete="organization"></label>
-            <label class="consent"><input type="checkbox" required> I agree to receive text messages from Freedom Health Ventures about my inquiry. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
-            <button class="btn btn--jade" type="submit">Get a text from us</button>
-            <div class="ok" role="status"></div>
-          </form>
-          <div>
-            <div class="cal"><div><strong>Appointment calendar</strong>The GoHighLevel booking calendar for each team embeds here.</div></div>
+        <div class="catalog" role="table" aria-label="Product categories">
+          <div class="catalog-head" role="row">
+            <span role="columnheader">Category</span>
+            <span role="columnheader">Key supplies included</span>
+            <span role="columnheader">Best for</span>
+          </div>
+          <div class="catalog-row" role="row">
+            <h3 role="cell"><span class="catalog-num">01</span>Primary &amp; Secondary Dressings</h3>
+            <p role="cell"><span class="catalog-label">Key supplies</span>Foam dressings, hydrocolloids, alginates, hydrogels, silicone borders, sterile gauze, and non-adherent pads</p>
+            <p role="cell" class="catalog-best"><span class="catalog-label">Best for</span>Daily dressing changes, exudate management, and sensitive skin</p>
+          </div>
+          <div class="catalog-row" role="row">
+            <h3 role="cell"><span class="catalog-num">02</span>Compression &amp; Offloading</h3>
+            <p role="cell"><span class="catalog-label">Key supplies</span>Multi-layer compression wraps, cohesive bandages, tubular bandages, and protective padding</p>
+            <p role="cell" class="catalog-best"><span class="catalog-label">Best for</span>Venous leg ulcers, edema control, and pressure injury prevention</p>
+          </div>
+          <div class="catalog-row" role="row">
+            <h3 role="cell"><span class="catalog-num">03</span>Cleansing &amp; Antimicrobial Care</h3>
+            <p role="cell"><span class="catalog-label">Key supplies</span>Sterile saline, wound cleansers, barrier creams, skin protectants, and antimicrobial solutions</p>
+            <p role="cell" class="catalog-best"><span class="catalog-label">Best for</span>Infection prevention, peri-wound protection, and wound bed prep</p>
+          </div>
+          <div class="catalog-row" role="row">
+            <h3 role="cell"><span class="catalog-num">04</span>Tapes, Fixation &amp; Securement</h3>
+            <p role="cell"><span class="catalog-label">Key supplies</span>Hypoallergenic paper tape, silicone tape, transparent film dressings, and retention nets</p>
+            <p role="cell" class="catalog-best"><span class="catalog-label">Best for</span>Secure dressing placement for fragile or aging skin</p>
+          </div>
+          <div class="catalog-row" role="row">
+            <h3 role="cell"><span class="catalog-num">05</span>Dressing Change Kits &amp; PPE</h3>
+            <p role="cell"><span class="catalog-label">Key supplies</span>Sterile suture removal trays, wound care packs, nitrile gloves, drapes, and disposal bags</p>
+            <p role="cell" class="catalog-best"><span class="catalog-label">Best for</span>Fast, standardized bedside care and infection control compliance</p>
           </div>
         </div>
       </div>
     </section>
   </div>
-</main>
 
-<!-- ================= WOUND CARE ================= -->
-<main class="view" id="view-wound-care" data-title="Wound Care · Freedom Health Ventures">
-  <div class="hero hero--wound">
-    <div class="hero-frame">
-      <svg class="art" viewBox="0 0 1400 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <path d="M700 860 C 860 700, 1000 640, 1180 360" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".7"/>
-        <path d="M860 860 C 1060 780, 1160 520, 1360 480" fill="none" stroke="#7dd4bb" stroke-width="1.5" opacity=".45"/>
-        <circle cx="1180" cy="360" r="5" fill="#5ee8a8"/>
-        <rect x="1040" y="150" width="260" height="160" rx="12" fill="#efeae2" opacity=".08"/>
-      </svg>
-      <div class="wrap">
-        <div class="hero-copy">
-          <span class="badge"><i class="dot"></i>WOUND CARE &amp; DME</span>
-          <h1 class="display">Wound care supplies, delivered with <span class="accent">care</span></h1>
-          <p class="subtitle">Advanced wound dressings and durable medical equipment for clinics, podiatry practices, hospitals and senior living communities.</p>
-          <div class="btn-row"><a class="btn" href="#wound-care" data-go="book">Book a supply call</a><a class="btn btn--outline" href="#wound-care" data-go="who">Who we serve</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section>
+  <!-- ================= 5. WHO WE SERVE ================= -->
+  <section id="who-we-serve">
     <div class="wrap">
-      <div class="split split--top">
-        <div class="stack"><span class="eyebrow"><i class="dot"></i>What we supply</span><h2 class="section-heading">The products your team <span class="accent">reaches for</span></h2></div>
+      <div class="split">
         <div class="stack">
-          <p class="lead text-muted">We'll talk through your patient mix, current suppliers and ordering process, then put together options that fit.</p>
-          <div class="chips"><span class="chip">Wound care dressings</span><span class="chip">Foam &amp; hydrocolloid</span><span class="chip">Alginate &amp; collagen</span><span class="chip">Compression</span><span class="chip">Durable medical equipment</span><span class="chip">Mobility aids</span></div>
-          <p class="note">Product categories shown for illustration; we'll confirm the current catalog on your call.</p>
+          <span class="eyebrow"><i class="dot"></i>Who we serve</span>
+          <h2 class="section-heading">Supporting clinical teams <span class="accent">where care happens</span></h2>
+        </div>
+      </div>
+      <div class="bento bento--2">
+        <div class="tile tile--stories">
+          <h3>Outpatient &amp; Specialty Clinics</h3>
+          <p>Keep exam rooms stocked for post-surgical care, diabetic foot checks, and acute injury treatment without tying up staff in constant reordering.</p>
+        </div>
+        <div class="tile tile--pine">
+          <h3>Skilled Nursing Facilities (SNFs)</h3>
+          <p>Maintain consistent inventory for pressure injury prevention, chronic ulcer care, and high-volume daily dressing rounds.</p>
+        </div>
+        <div class="tile tile--lagoon">
+          <h3>Assisted Living &amp; Senior Care Communities</h3>
+          <p>Reliable, gentle skin-care and wound-management supplies designed for fragile skin and everyday resident comfort.</p>
+        </div>
+        <div class="tile tile--forest tile--outline">
+          <h3>Home Health &amp; Mobile Care Teams</h3>
+          <p>Organized, easy-to-pack wound care kits and bulk supplies so traveling clinicians are always prepared at the bedside.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="sheet on-light" id="wound-who">
+  <!-- ================= 6. WHY CHOOSE AGAPE ================= -->
+  <div class="sheet on-light" id="why-agape">
     <section>
       <div class="wrap">
-        <div class="split"><h2 class="section-heading">Who we <span class="accent">serve</span></h2><p class="lead">Anywhere in the US, with a focus on New Mexico, Texas and California.</p></div>
-        <div class="bento bento--2">
-          <div class="tile tile--forest"><h3>Wound care clinics</h3><p>Dressings and equipment across your full range of wound types, with a single point of contact for ordering.</p></div>
-          <div class="tile tile--stories"><h3>Podiatry practices</h3><p>Supplies for diabetic foot and lower-extremity wound care, sized to a practice's volume.</p></div>
-          <div class="tile tile--pine"><h3>Hospitals</h3><p>Durable medical equipment for discharge and ongoing patient needs.</p></div>
-          <div class="tile tile--lagoon"><h3>Senior living &amp; home health</h3><p>Durable medical equipment and supplies for residents and patients at home.</p></div>
+        <div class="split">
+          <div class="stack">
+            <span class="eyebrow"><i class="dot"></i>Why choose Agape LLC</span>
+            <h2 class="section-heading">More than a supplier—a partner in <span class="accent">continuity of care</span></h2>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Predictable Inventory &amp; Recurring Orders</h3>
+            <p>Set up automated weekly, bi-weekly, or monthly restocks so your nurses never run short on critical dressings.</p>
+          </div>
+          <div class="feature">
+            <h3>Facility-Friendly Pricing</h3>
+            <p>Transparent bulk and contract pricing designed to help clinics and care communities control supply costs without sacrificing clinical quality.</p>
+          </div>
+          <div class="feature">
+            <h3>Dedicated Human Support</h3>
+            <p>Work directly with a responsive account representative who understands your facility's formulary—no frustrating call centers or automated runarounds.</p>
+          </div>
+          <div class="feature">
+            <h3>Fast, Reliable Fulfillment</h3>
+            <p>Quick order processing and dependable shipping straight to your receiving dock or clinic storage room.</p>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <section>
+  <!-- ================= 7. HOW IT WORKS ================= -->
+  <section id="how-it-works">
     <div class="wrap">
-      <div class="center"><h2 class="heading">How it <span class="accent">works</span></h2></div>
+      <div class="center">
+        <span class="eyebrow"><i class="dot"></i>3 simple steps</span>
+        <h2 class="heading">How it <span class="accent">works</span></h2>
+      </div>
       <div class="sheet sheet--flush on-light mt-48">
-        <div class="steps">
-          <div class="step"><span class="num">1</span><h3>Reach out</h3><p>Fill in the short form. We text you within about a minute.</p></div>
-          <div class="step"><span class="num">2</span><h3>Quick call</h3><p>Book a time to go over your needs, volumes and current suppliers.</p></div>
-          <div class="step"><span class="num">3</span><h3>Tailored options</h3><p>We put together the products and equipment that fit.</p></div>
-          <div class="step"><span class="num">4</span><h3>Ongoing support</h3><p>One contact for reorders, questions and new needs.</p></div>
+        <div class="steps steps--3">
+          <div class="step"><span class="num">1</span><h3>Share Your Supply List</h3><p>Send us your current wound care formulary, monthly usage estimates, or specific product needs.</p></div>
+          <div class="step"><span class="num">2</span><h3>Receive a Custom Quote</h3><p>We match your requirements with clinical-grade options and clear, competitive pricing.</p></div>
+          <div class="step"><span class="num">3</span><h3>Schedule Seamless Delivery</h3><p>Place one-time orders or set up recurring deliveries tailored to your facility's schedule.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="book on-light" id="wound-book">
+  <!-- ================= 8. CALL TO ACTION & CONTACT ================= -->
+  <div class="book on-light" id="contact">
     <div class="aurora"></div>
     <section>
       <div class="wrap">
-        <div class="center"><h2 class="section-heading">Book a wound care <span class="accent">call</span></h2><p class="lead">Tell us about your facility and we'll text you to set up a time.</p></div>
+        <div class="center">
+          <h2 class="section-heading">Ready to simplify your wound care <span class="accent">supply chain?</span></h2>
+          <p class="lead">Whether you are looking to replace an unreliable vendor, consolidate your ordering, or request pricing on specific dressings, our team is ready to help.</p>
+        </div>
         <div class="book-grid">
-          <form class="form" data-form data-segment="Wound Care">
+          <form class="form" data-form>
+            <div class="row2">
+              <label>Full name<input name="name" required autocomplete="name"></label>
+              <label>Role<input name="role" placeholder="e.g., Director of Nursing" autocomplete="organization-title"></label>
+            </div>
+            <label>Facility / organization name<input name="org" required autocomplete="organization"></label>
             <label>Facility type
-              <select name="facility" required><option value="">Choose one</option><option>Wound care clinic</option><option>Podiatry practice</option><option>Hospital</option><option>Senior living</option><option>Home health agency</option><option>Other</option></select>
+              <select name="facility" required>
+                <option value="">Choose one</option>
+                <option>Clinic</option>
+                <option>Skilled Nursing</option>
+                <option>Assisted Living</option>
+                <option>Home Health</option>
+                <option>Other</option>
+              </select>
             </label>
-            <label>Looking for
-              <select name="need" required><option value="">Choose one</option><option>Wound care dressings</option><option>Durable medical equipment</option><option>Both</option></select>
-            </label>
-            <div class="row2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
-            <div class="row2"><label>Mobile phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-            <div class="row2"><label>Facility name<input name="org" required autocomplete="organization"></label><label>State<input name="state" required></label></div>
-            <label class="consent"><input type="checkbox" required> I agree to receive text messages from Freedom Health Ventures about my inquiry. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
-            <button class="btn btn--jade" type="submit">Get a text from us</button>
+            <div class="row2">
+              <label>Email address<input name="email" type="email" required autocomplete="email"></label>
+              <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+            </div>
+            <label>Message / supplies needed<textarea name="message" rows="4" placeholder="Products, quantities, or how often you reorder"></textarea></label>
+            <button class="btn btn--jade" type="submit">Request a Quote</button>
             <div class="ok" role="status"></div>
           </form>
-          <div><div class="cal"><div><strong>Wound Care calendar</strong>GoHighLevel booking calendar for the wound care team embeds here.</div></div></div>
+
+          <aside class="contact-card" aria-label="Contact details">
+            <h3>Talk to our team</h3>
+            <dl>
+              <div><dt>Email</dt><dd>[info@agapellc.com]</dd></div>
+              <div><dt>Phone</dt><dd>[(XXX) XXX-XXXX]</dd></div>
+              <div><dt>Hours</dt><dd>[Mon–Fri, 8:00 AM – 5:00 PM]</dd></div>
+            </dl>
+            <p>Send us your current formulary or usage estimates and we'll come back with a custom quote.</p>
+          </aside>
         </div>
       </div>
     </section>
   </div>
+
 </main>
 
-<!-- ================= AI AGENTS ================= -->
-<main class="view" id="view-ai-agents" data-title="AI Agents for Medical Offices · Freedom Health Ventures">
-  <div class="hero hero--ai">
-    <div class="hero-frame">
-      <svg class="art" viewBox="0 0 1400 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <rect x="980" y="170" width="300" height="72" rx="12" fill="#efeae2" opacity=".12"/>
-        <rect x="1060" y="262" width="260" height="72" rx="12" fill="#5ee8a8" opacity=".16"/>
-        <rect x="980" y="354" width="220" height="72" rx="12" fill="#efeae2" opacity=".12"/>
-        <path d="M760 860 C 900 720, 1000 560, 1060 470" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".6"/>
-        <circle cx="1060" cy="470" r="5" fill="#5ee8a8"/>
-      </svg>
-      <div class="wrap">
-        <div class="hero-copy">
-          <span class="badge"><i class="dot"></i>AI FRONT DESK</span>
-          <h1 class="display">A front desk that <span class="accent">never sleeps</span></h1>
-          <p class="subtitle">A text-based AI agent that answers patient questions, books appointments and sends reminders, set up around your office's own workflow.</p>
-          <div class="btn-row"><a class="btn" href="#ai-agents" data-go="book">Book a demo</a><a class="btn btn--outline" href="#ai-agents" data-go="features">What it does</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sheet on-light mt-96" id="ai-features">
-    <section>
-      <div class="wrap">
-        <div class="split"><h2 class="section-heading">What your agent <span class="accent">handles</span></h2><p class="lead">We start from a proven template and tailor the answers, tone and booking rules to your specialty.</p></div>
-        <div class="bento">
-          <div class="tile tile--forest"><h3>Answers patients by text</h3><p>Hours, location, services, insurance questions and new-patient steps, answered in seconds.</p></div>
-          <div class="tile tile--stories"><h3>Books appointments</h3><p>Offers open times from your calendar and confirms the booking by text.</p></div>
-          <div class="tile tile--lagoon"><h3>Sends reminders</h3><p>Appointment reminders and follow-ups that cut no-shows and phone tag.</p></div>
-          <div class="tile tile--pine"><h3>Hands off to your staff</h3><p>Anything clinical or sensitive goes straight to a person on your team.</p></div>
-          <div class="tile tile--forest"><h3>Works after hours</h3><p>Evenings, weekends and holidays, without adding staff.</p></div>
-          <div class="tile tile--stories"><h3>Yours to keep</h3><p>The prompts, workflows and automations built for you belong to your practice.</p></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section>
-    <div class="wrap audience">
-      <div class="stack"><span class="eyebrow"><i class="dot"></i>Built for</span><h2 class="section-heading">Made for busy <span class="accent">practices</span></h2><p class="lead text-muted">Starting with these specialties; more templates to follow.</p></div>
-      <ul class="rows"><li class="active">OB/GYN offices <small>Available</small></li><li>Medical spas <small>Available</small></li><li>Pain &amp; wellness clinics <small>Available</small></li><li>Your specialty <small>Ask us →</small></li></ul>
-    </div>
-  </section>
-
-  <div class="book on-light" id="ai-book">
-    <div class="aurora"></div>
-    <section>
-      <div class="wrap">
-        <div class="center"><h2 class="section-heading">See your agent in <span class="accent">action</span></h2><p class="lead">Book a short demo and we'll show you the agent working with your office's questions.</p></div>
-        <div class="book-grid">
-          <form class="form" data-form data-segment="AI Agents">
-            <label>Practice type
-              <select name="practice" required><option value="">Choose one</option><option>OB/GYN</option><option>Medical spa</option><option>Pain &amp; wellness clinic</option><option>Other specialty</option></select>
-            </label>
-            <div class="row2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
-            <div class="row2"><label>Mobile phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-            <label>Practice name<input name="org" required autocomplete="organization"></label>
-            <label class="consent"><input type="checkbox" required> I agree to receive text messages from Freedom Health Ventures about my inquiry. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
-            <button class="btn btn--jade" type="submit">Request a demo</button>
-            <div class="ok" role="status"></div>
-          </form>
-          <div><div class="cal"><div><strong>AI Agents calendar</strong>GoHighLevel demo calendar embeds here.</div></div></div>
-        </div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- ================= LIFEWAVE ================= -->
-<main class="view" id="view-lifewave" data-title="LifeWave · Freedom Health Ventures">
-  <div class="hero hero--life">
-    <div class="hero-frame">
-      <svg class="art" viewBox="0 0 1400 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <circle cx="1160" cy="300" r="140" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".35"/>
-        <circle cx="1160" cy="300" r="90" fill="none" stroke="#7dd4bb" stroke-width="1.5" opacity=".35"/>
-        <circle cx="1160" cy="300" r="6" fill="#5ee8a8"/>
-        <path d="M720 860 C 880 720, 1000 520, 1160 440" fill="none" stroke="#5ee8a8" stroke-width="1.5" opacity=".5"/>
-      </svg>
-      <div class="wrap">
-        <div class="hero-copy">
-          <span class="badge"><i class="dot"></i>INDEPENDENT LIFEWAVE DISTRIBUTOR</span>
-          <h1 class="display">Explore LifeWave, at your <span class="accent">own pace</span></h1>
-          <p class="subtitle">Learn about LifeWave products as a customer, or find out what it takes to become an independent distributor.</p>
-          <div class="btn-row"><a class="btn" href="#lifewave" data-go="book">Talk with us</a><a class="btn btn--outline" href="#lifewave" data-go="paths">Choose your path</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sheet on-light mt-96" id="life-paths">
-    <section>
-      <div class="wrap">
-        <div class="split"><h2 class="section-heading">Two ways to <span class="accent">begin</span></h2><p class="lead">No pressure either way. Start with a conversation and decide what fits you.</p></div>
-        <div class="bento bento--2">
-          <div class="tile tile--forest tile--tall"><div><span class="eyebrow text-muted"><i class="dot"></i>Customer</span></div><div class="stack-sm"><h3>Try the products</h3><p>We'll walk you through the product line and help you choose where to start.</p><a class="btn btn--fit" href="#lifewave" data-go="book" data-pick="Customer">I'm interested in products</a></div></div>
-          <div class="tile tile--stories tile--tall"><div><span class="eyebrow"><i class="dot"></i>Distributor</span></div><div class="stack-sm"><h3>Build your own business</h3><p>Learn how the distributor program works, what's involved and the support you'd have from our team.</p><a class="btn btn--fit" href="#lifewave" data-go="book" data-pick="Distributor">I want to learn more</a></div></div>
-        </div>
-        <p class="form-note mt-24">Freedom Health Ventures is an independent LifeWave distributor. Results and earnings vary; we make no income guarantees. Products are not intended to diagnose, treat, cure or prevent any disease.</p>
-      </div>
-    </section>
-  </div>
-
-  <div class="book on-light mt-96" id="life-book">
-    <div class="aurora"></div>
-    <section>
-      <div class="wrap">
-        <div class="center"><h2 class="section-heading">Start with a <span class="accent">conversation</span></h2><p class="lead">Leave your details and we'll text you to find a time.</p></div>
-        <div class="book-grid">
-          <form class="form" data-form data-segment="LifeWave">
-            <label>I'm interested as a
-              <select name="path" id="lifePath" required><option value="">Choose one</option><option>Customer</option><option>Distributor</option><option>Not sure yet</option></select>
-            </label>
-            <div class="row2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
-            <div class="row2"><label>Mobile phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-            <label>State<input name="state" required></label>
-            <label class="consent"><input type="checkbox" required> I agree to receive text messages from Freedom Health Ventures about my inquiry. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
-            <button class="btn btn--jade" type="submit">Get a text from us</button>
-            <div class="ok" role="status"></div>
-          </form>
-          <div><div class="cal"><div><strong>LifeWave calendar</strong>GoHighLevel booking calendar embeds here.</div></div></div>
-        </div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- shared FAQ + footer -->
-<div class="sheet-xl on-light">
-  <section>
-    <div class="wrap faq">
-      <div class="split"><h2 class="section-heading">Common <span class="accent">questions</span></h2><p class="lead">Can't find your answer? Fill in a form above and we'll text you.</p></div>
-      <details><summary>How quickly will I hear back?</summary><p>Our system sends a text within about a minute of your request. From there you can ask questions or book a call directly.</p></details>
-      <details><summary>Which states do you work in?</summary><p>We work across the US. For wound care and medical equipment we focus on New Mexico, Texas and California.</p></details>
-      <details><summary>Can I stop the texts?</summary><p>Yes. Reply STOP at any time and you won't receive further messages.</p></details>
-      <details><summary>Is the AI agent customized for my office?</summary><p>Yes. We start from a template built for your specialty, then tailor the answers, tone and booking rules to your office.</p></details>
-    </div>
-  </section>
-</div>
+<!-- ================= 9. FOOTER ================= -->
 <div class="foot-band">
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><a class="brand brand--footer" href="#home">Freedom Health Ventures</a><p class="foot-tagline">Health supply and practice growth, across the US.</p></div>
-        <div><h4>Solutions</h4><ul><li><a href="#wound-care">Wound care</a></li><li><a href="#wound-care">Medical equipment</a></li><li><a href="#ai-agents">AI agents</a></li><li><a href="#lifewave">LifeWave</a></li></ul></div>
-        <div><h4>Company</h4><ul><li><a href="#home" data-go="book">Contact</a></li><li><a href="#home">Privacy policy</a></li><li><a href="#home">SMS terms</a></li></ul></div>
-        <div class="news"><p>Updates from our team, now and then</p><form data-news><input type="email" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form><div class="ok mt-12" role="status"></div></div>
+        <div>
+          <a class="brand brand--footer" href="#home">Agape LLC</a>
+          <p class="foot-tagline">Agape LLC — Dependable Wound Care Supplies for Clinics and Care Communities.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Product Catalog</a></li>
+            <li><a href="#who-we-serve">Who We Serve</a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="foot-contact">
+            <li>[info@agapellc.com]</li>
+            <li>[(XXX) XXX-XXXX]</li>
+            <li>[Mon–Fri, 8:00 AM – 5:00 PM]</li>
+          </ul>
+        </div>
       </div>
-      <div class="legal"><span>© 2026 Freedom Health Ventures, LLC</span><span>Draft site by Multiply Talents · forms connect to GoHighLevel</span></div>
+      <div class="legal"><span>© 2026 Agape LLC. All rights reserved.</span></div>
     </div>
   </footer>
 </div>

@@ -1,219 +1,108 @@
 /* ==========================================================================
-   Freedom Health Ventures — Scripts
+   Agape LLC — Scripts
    ==========================================================================
 
    TABLE OF CONTENTS
-   01. Config
-   02. Page views (hash routing)
-   03. Scroll-to-section links  [data-go]
-   04. Clickable rows           [data-href]
-   05. Announcement bar         [data-dismiss]
-   06. Mobile menu
-   07. Hide nav on scroll
-   08. Forms (booking + newsletter)
-   09. Scroll animations
-   10. Init
+   01. Mobile menu
+   02. Hide nav on scroll
+   03. Highlight current section in the nav
+   04. Contact form
+   05. Scroll animations
+   06. Init
    ========================================================================== */
+
+const nav = document.getElementById('nav');
+const navShell = document.getElementById('navShell');
+const menuBtn = nav.querySelector('.menu-btn');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* ==========================================================================
-   01. Config
+   01. Mobile menu
    ========================================================================== */
 
-// Pages that exist as <div class="view" id="view-...">
-const VIEWS = ['home', 'wound-care', 'ai-agents', 'lifewave'];
-
-// data-go value -> section to scroll to inside the active view
-const SCROLL_TARGETS = {
-  book: '.book',
-  who: '#wound-who',
-  features: '#ai-features',
-  paths: '#life-paths',
-};
-
-// Section to scroll to after the next page change (set by data-go links)
-let pendingScroll = null;
-
-
-/* ==========================================================================
-   02. Page views (hash routing)
-   ========================================================================== */
-
-// Show the view that matches the URL hash and update the nav + title.
-function show() {
-  let current = (location.hash || '#home').slice(1);
-  if (!VIEWS.includes(current)) current = 'home';
-
-  document.querySelectorAll('.view').forEach(view => {
-    view.classList.toggle('active', view.id === 'view-' + current);
-  });
-
-  document.querySelectorAll('.nav a.link').forEach(link => {
-    if (link.getAttribute('href') === '#' + current) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  });
-
-  document.title = document.getElementById('view-' + current).dataset.title;
-  closeMenu();
-  return current;
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Close' : 'Menu';
 }
 
-window.addEventListener('hashchange', () => {
-  show();
-  if (pendingScroll) {
-    scrollToTarget(pendingScroll);
-    pendingScroll = null;
-  } else {
-    window.scrollTo(0, 0);
-  }
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+// Close the menu after picking a link
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => setMenu(false));
 });
 
 
 /* ==========================================================================
-   03. Scroll-to-section links  [data-go]
-   ========================================================================== */
-
-function scrollToTarget(target) {
-  const view = document.querySelector('.view.active');
-  if (!view) return;
-
-  const el = view.querySelector(SCROLL_TARGETS[target] || '.book');
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-document.addEventListener('click', e => {
-  const link = e.target.closest('[data-go]');
-  if (!link) return;
-
-  // Pre-select the LifeWave path (Customer / Distributor) if the link sets one
-  if (link.dataset.pick) {
-    const select = document.getElementById('lifePath');
-    if (select) select.value = link.dataset.pick;
-  }
-
-  const target = link.dataset.go;
-  const href = link.getAttribute('href');
-
-  // Link goes to another page: let the hash change, then scroll afterwards
-  const changesPage = href && href !== location.hash && !(href === '#home' && !location.hash);
-  if (changesPage) {
-    pendingScroll = target;
-    return;
-  }
-
-  // Already on the right page: just scroll
-  e.preventDefault();
-  scrollToTarget(target);
-});
-
-
-/* ==========================================================================
-   04. Clickable rows  [data-href]
-   ========================================================================== */
-
-document.addEventListener('click', e => {
-  const row = e.target.closest('[data-href]');
-  if (row) location.hash = row.dataset.href;
-});
-
-
-/* ==========================================================================
-   05. Announcement bar  [data-dismiss]
-   ========================================================================== */
-
-document.addEventListener('click', e => {
-  const btn = e.target.closest('[data-dismiss]');
-  if (btn) btn.parentElement.remove();
-});
-
-
-/* ==========================================================================
-   06. Mobile menu
-   ========================================================================== */
-
-function toggleMenu(btn) {
-  const nav = document.getElementById('nav');
-  const isOpen = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', isOpen);
-  btn.textContent = isOpen ? 'Close' : 'Menu';
-}
-
-function closeMenu() {
-  const nav = document.getElementById('nav');
-  if (!nav.classList.contains('open')) return;
-
-  nav.classList.remove('open');
-  const btn = nav.querySelector('.menu-btn');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.textContent = 'Menu';
-}
-
-document.querySelectorAll('.menu-btn').forEach(btn => {
-  btn.addEventListener('click', () => toggleMenu(btn));
-});
-
-
-/* ==========================================================================
-   07. Hide nav on scroll
+   02. Hide nav on scroll (shows again when scrolling up)
    ========================================================================== */
 
 let lastY = 0;
-const navShell = document.getElementById('navShell');
 
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  const menuOpen = document.getElementById('nav').classList.contains('open');
   const scrollingDown = y > lastY && y > 200;
-
-  navShell.classList.toggle('hide', scrollingDown && !menuOpen);
+  navShell.classList.toggle('hide', scrollingDown && !nav.classList.contains('open'));
   lastY = y;
 }, { passive: true });
 
 
 /* ==========================================================================
-   08. Forms (booking + newsletter)
-   Preview only: not connected to GoHighLevel yet.
+   03. Highlight current section in the nav
    ========================================================================== */
 
-// Booking / contact forms
+function setupActiveLinks() {
+  const links = [...nav.querySelectorAll('a.link')];
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window)) return;
+
+  // A section counts as "current" when it crosses the middle of the screen
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => {
+        const match = link.getAttribute('href') === '#' + entry.target.id;
+        if (match) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+}
+
+
+/* ==========================================================================
+   04. Contact form
+   Preview only: not connected to a CRM or inbox yet.
+   ========================================================================== */
+
 document.querySelectorAll('form[data-form]').forEach(form => {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const ok = form.querySelector('.ok');
-    const pipeline = form.dataset.segment ? ' (' + form.dataset.segment + ' pipeline)' : '';
-
-    ok.textContent = 'Preview only: this form isn’t connected yet. Once linked to GoHighLevel'
-      + pipeline + ', submitting here will trigger the instant text reply.';
-    ok.classList.add('show');
-  });
-});
-
-// Newsletter signup
-document.querySelectorAll('form[data-news]').forEach(form => {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = form.parentElement.querySelector('.ok');
-    ok.textContent = 'Preview only: newsletter signup connects to GoHighLevel.';
+    ok.textContent = 'Thank you! This form is in preview and isn’t connected yet. '
+      + 'Once it’s linked, your quote request will go straight to our team.';
     ok.classList.add('show');
   });
 });
 
 
 /* ==========================================================================
-   09. Scroll animations
+   05. Scroll animations
    Elements fade up as they enter the screen; items in grids appear one
-   after another. Styles live in styles.css (section 18).
+   after another. Styles live in styles.css (section 14).
    ========================================================================== */
 
 // Single blocks that fade up on their own
 const REVEAL_SINGLE = [
-  '.section-heading',
-  '.sheet > .wrap > .center',
   '.form',
-  '.cal',
+  '.contact-card',
 ];
 
 // Containers whose children fade up one after another
@@ -221,21 +110,15 @@ const REVEAL_GROUPS = [
   '.hero-copy',
   '.split',
   '.center',
-  '.cards',
+  '.catalog',
   '.bento',
+  '.features',
   '.steps',
-  '.chips',
-  '.rows',
-  '.book-grid',
-  '.what-next',
-  '.faq',
   '.foot',
 ];
 
 const STAGGER_MS = 90;      // delay between items in a group
 const STAGGER_MAX_MS = 540; // cap so long lists don't wait too long
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function setupReveal() {
   if (reducedMotion || !('IntersectionObserver' in window)) return;
@@ -271,7 +154,8 @@ function setupReveal() {
 
 // Hero background parallax: drifts at 30% of scroll speed
 function setupParallax() {
-  if (reducedMotion) return;
+  const hero = document.querySelector('.hero-frame');
+  if (reducedMotion || !hero) return;
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -280,8 +164,7 @@ function setupParallax() {
     requestAnimationFrame(() => {
       // Stop moving once the hero is off screen (clamped so fast scrolls still land)
       const y = Math.min(window.scrollY, window.innerHeight * 1.2);
-      const hero = document.querySelector('.view.active .hero-frame');
-      if (hero) hero.style.setProperty('--parallax', (y * 0.3).toFixed(1) + 'px');
+      hero.style.setProperty('--parallax', (y * 0.3).toFixed(1) + 'px');
       ticking = false;
     });
   }, { passive: true });
@@ -289,9 +172,9 @@ function setupParallax() {
 
 
 /* ==========================================================================
-   10. Init
+   06. Init
    ========================================================================== */
 
-show();
+setupActiveLinks();
 setupReveal();
 setupParallax();
